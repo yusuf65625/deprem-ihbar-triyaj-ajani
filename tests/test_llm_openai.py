@@ -106,10 +106,83 @@ async def test_json_schema_desteklenmezse_metinle_plan(monkeypatch):
     async def create(**kw):
         sahte.istekler.append(kw)
         if "response_format" in kw:
-            raise H("json_schema desteklenmiyor")
+            raise H("json_schema desteklenmiyor", 400)
         return _tamamlama('Plan: {"istek_turu": "genel_soru", "arac_gerekli": false, "adimlar": [], "basari_kriteri": "-"}')
 
     llm._istek = create
     sema = {"properties": {"adimlar": {"items": {"properties": {"arac": {"enum": ["adres_cikar"]}}}}}}
     plan = await llm.plan_olustur("sistem", "soru", sema)
     assert plan["istek_turu"] == "genel_soru" and len(sahte.istekler) == 2
+
+
+# ---- Kota (429) yönetimi -------------------------------------------------------
+
+def _kota_hatasi(mesaj, kota_id, gecikme="33s"):
+    import httpx2 as httpx
+    from openai import RateLimitError
+
+    govde = [{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": mesaj,
+                        "details": [{"@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                                     "violations": [{"quotaId": kota_id, "quotaValue": "20"}]},
+                                    {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": gecikme}]}}]
+    yanit = httpx.Response(429, request=httpx.Request("POST", "https://ornek"))
+    return RateLimitError("429", response=yanit, body=govde)
+
+
+async def test_dakikalik_sinirda_bekleyip_yeniden_dener(monkeypatch):
+    import agent.llm as L
+
+    beklemeler = []
+
+    async def sahte_uyku(sn):
+        beklemeler.append(sn)
+
+    monkeypatch.setattr(L.asyncio, "sleep", sahte_uyku)
+    monkeypatch.setenv("LLM_ISTEK_ARALIGI", "0")
+    llm, sahte = _llm(monkeypatch, [])
+    yanitlar = [_kota_hatasi("Quota exceeded. Please retry in 12.5s.", "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"),
+                _tamamlama("tamam")]
+
+    async def create(**kw):
+        sahte.istekler.append(kw)
+        y = yanitlar.pop(0)
+        if isinstance(y, Exception):
+            raise y
+        return y
+
+    sahte.create = create
+    r = await llm._istek(messages=[])
+    assert r.choices[0].message.content == "tamam" and len(sahte.istekler) == 2
+    assert beklemeler == [13.5]  # sunucunun önerdiği süre + 1 sn
+
+
+async def test_gunluk_kota_dolunca_ayrintili_hata_ve_yeniden_deneme_yok(monkeypatch):
+    monkeypatch.setenv("LLM_ISTEK_ARALIGI", "0")
+    llm, sahte = _llm(monkeypatch, [])
+
+    async def create(**kw):
+        sahte.istekler.append(kw)
+        raise _kota_hatasi("You exceeded your current quota. limit: 20, model: gemini-3.8-flash",
+                           "GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+
+    sahte.create = create
+    with pytest.raises(LLMHatasi) as h:
+        await llm._istek(messages=[])
+    assert len(sahte.istekler) == 1 and h.value.kod == 429
+    assert "PerDay" in str(h.value) and "Günlük kota" in str(h.value)
+
+
+async def test_kota_hatasinda_plan_yedek_yola_gecmez(monkeypatch):
+    """429 durumunda 'json_schema desteklenmiyor' yedeğine geçip kotayı ikinci kez harcamamalı."""
+    llm, _ = _llm(monkeypatch, [])
+    cagri = []
+
+    async def istek(**kw):
+        cagri.append(kw)
+        raise LLMHatasi("kota", 429)
+
+    llm._istek = istek
+    sema = {"properties": {"adimlar": {"items": {"properties": {"arac": {"enum": ["adres_cikar"]}}}}}}
+    with pytest.raises(LLMHatasi):
+        await llm.plan_olustur("s", "i", sema)
+    assert len(cagri) == 1

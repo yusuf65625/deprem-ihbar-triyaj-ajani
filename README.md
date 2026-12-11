@@ -106,7 +106,7 @@ cp .env.example .env        # Windows: copy .env.example .env
 **5. Kurulumu doğrulayın**
 
 ```bash
-pytest                      # 45 test; API anahtarı gerekmez
+pytest                      # 48 test; API anahtarı gerekmez
 python main.py --senaryo 3  # gerçek modelle bir senaryo
 ```
 
@@ -124,11 +124,26 @@ Sağlayıcıyı `.env` içindeki `LLM_SAGLAYICI` satırı belirler.
    LLM_SAGLAYICI=gemini
    GEMINI_API_KEY=buraya_anahtarınız
    ```
-Varsayılan model `gemini-3.8-flash` (ücretsiz katmanda). Ücretsiz katmanın dakikalık ve günlük
-istek sınırları vardır; `python -m eval.calistir` sırasında "sınır aşıldı" hatası alırsanız `.env` içine
-`EVAL_BEKLEME=20` ekleyin. Not: Ücretsiz katmanda gönderilen veriler Google tarafından ürün geliştirme
-amacıyla kullanılabilir; bu yüzden yalnızca anonim / sentetik ihbarlarla çalışın (sunucu zaten telefon
-numaralarını maskeler).
+Varsayılan model `gemini-3.5-flash-lite`. Ücretsiz katmanda sınırı en geniş modellerden biridir
+(yaklaşık 15 istek/dakika, 500 istek/gün). Bir senaryo 4-8 istek kullanır, yani 10 senaryonun
+tamamı rahatça sığar. `gemini-3.8-flash` ücretsiz katmanda yalnızca 5 istek/dakika ve **20 istek/gün**
+verir; bir iki senaryoda biter, bu yüzden varsayılan yapılmadı. Sınırlar Google tarafından
+değiştirilebilir; güncel değerler: https://ai.google.dev/gemini-api/docs/rate-limits
+
+Ajan, dakikalık sınıra takılmamak için Gemini isteklerini kendiliğinden en az 4,5 saniye arayla
+gönderir (`LLM_ISTEK_ARALIGI` ile değiştirilebilir). Dakikalık sınır aşılırsa sunucunun söylediği
+kadar bekleyip bir kez daha dener; günlük kota bittiyse hemen durur ve Google'ın verdiği gerçek
+hata mesajını gösterir.
+
+Not: Ücretsiz katmanda gönderilen veriler Google tarafından ürün geliştirme amacıyla kullanılabilir;
+bu yüzden yalnızca anonim / sentetik ihbarlarla çalışın (sunucu zaten telefon numaralarını maskeler).
+
+**"Kullanım sınırı aşıldı" (429) hatası alırsanız:**
+1. `git pull` ile son sürümü alın.
+2. `.env` içinde `LLM_MODEL=` satırı varsa silin ya da `LLM_MODEL=gemini-3.5-flash-lite` yapın.
+3. Hata mesajındaki "Sunucunun yanıtı" kısmına bakın. `PerDay` / günlük kota yazıyorsa o modelin
+   bugünkü hakkı bitmiştir: ertesi gün deneyin, başka bir modele geçin ya da Groq'u kullanın.
+   `limit: 0` yazıyorsa o modelin ücretsiz katmanda hakkı yoktur; başka model seçin.
 
 ### Seçenek B: Groq (ücretsiz, yedek)
 
@@ -171,7 +186,7 @@ Demo için hata simülasyonu: `TRIYAJ_HATA_SIMULASYONU=koordinat_dogrula python 
 ## Testler
 
 ```bash
-pytest                            # 45 test, API anahtarı gerektirmez
+pytest                            # 48 test, API anahtarı gerektirmez
 python -m eval.calistir           # 10 senaryo, gerçek LLM ile → eval/sonuclar.md tablosu
 python scripts/arac_degerlendir.py   # araçların NLP başarımı (LLM'siz)
 ```
