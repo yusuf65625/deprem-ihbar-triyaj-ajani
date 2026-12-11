@@ -1,0 +1,1217 @@
+{
+ "_aciklama": "Afet bölgesi 11 il, tüm ilçeler ve seçilmiş mahalleler. Koordinatlar ilçe merkezlerinin yaklaşık değerleridir (yaklaşık 1-2 km hassasiyet).",
+ "iller": [
+  {
+   "ad": "Hatay",
+   "takma_adlar": [],
+   "merkez": [
+    36.2,
+    36.16
+   ],
+   "ilceler": [
+    {
+     "ad": "Altınözü",
+     "merkez": [
+      36.11,
+      36.25
+     ],
+     "mahalleler": [
+      "Yenişehir"
+     ]
+    },
+    {
+     "ad": "Antakya",
+     "merkez": [
+      36.2,
+      36.16
+     ],
+     "mahalleler": [
+      "Odabaşı",
+      "Cumhuriyet",
+      "Ekinci",
+      "Gazi",
+      "General Şükrü Kanatlı",
+      "Kışlasaray",
+      "Cebrail",
+      "Akevler",
+      "Ürgenpaşa",
+      "Emek",
+      "Anayazı",
+      "Akasya",
+      "Haraparası",
+      "Saraykent",
+      "Kuyulu",
+      "Esentepe",
+      "Serinyol"
+     ]
+    },
+    {
+     "ad": "Arsuz",
+     "merkez": [
+      36.41,
+      35.89
+     ],
+     "mahalleler": [
+      "Nardüzü",
+      "Pirinçlik"
+     ]
+    },
+    {
+     "ad": "Belen",
+     "merkez": [
+      36.49,
+      36.2
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Defne",
+     "merkez": [
+      36.18,
+      36.13
+     ],
+     "mahalleler": [
+      "Harbiye",
+      "Samankaya",
+      "Çekmece",
+      "Gümüşgöze",
+      "Sümerler"
+     ]
+    },
+    {
+     "ad": "Dörtyol",
+     "merkez": [
+      36.84,
+      36.23
+     ],
+     "mahalleler": [
+      "Numune Evler",
+      "Kuzuculu",
+      "Yeşilköy"
+     ]
+    },
+    {
+     "ad": "Erzin",
+     "merkez": [
+      36.95,
+      36.2
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Hassa",
+     "merkez": [
+      36.8,
+      36.52
+     ],
+     "mahalleler": [
+      "Akbez"
+     ]
+    },
+    {
+     "ad": "İskenderun",
+     "merkez": [
+      36.59,
+      36.17
+     ],
+     "mahalleler": [
+      "Numune",
+      "Sakarya",
+      "Karahüseyinli",
+      "Kurtuluş",
+      "İsmet İnönü",
+      "Karayılan",
+      "Cumhuriyet",
+      "Denizciler",
+      "Modernevler"
+     ]
+    },
+    {
+     "ad": "Kırıkhan",
+     "merkez": [
+      36.5,
+      36.36
+     ],
+     "mahalleler": [
+      "Mimar Sinan",
+      "Özyörük"
+     ]
+    },
+    {
+     "ad": "Kumlu",
+     "merkez": [
+      36.37,
+      36.46
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Payas",
+     "merkez": [
+      36.76,
+      36.21
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Reyhanlı",
+     "merkez": [
+      36.27,
+      36.57
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Samandağ",
+     "merkez": [
+      36.08,
+      35.98
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Yayladağı",
+     "merkez": [
+      35.9,
+      36.06
+     ],
+     "mahalleler": [
+      "Sebenoba"
+     ]
+    }
+   ]
+  },
+  {
+   "ad": "Kahramanmaraş",
+   "takma_adlar": [
+    "maraş",
+    "k.maraş",
+    "kmaraş",
+    "k. maraş"
+   ],
+   "merkez": [
+    37.58,
+    36.93
+   ],
+   "ilceler": [
+    {
+     "ad": "Afşin",
+     "merkez": [
+      38.25,
+      36.92
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Andırın",
+     "merkez": [
+      37.58,
+      36.35
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Çağlayancerit",
+     "merkez": [
+      37.75,
+      37.29
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Dulkadiroğlu",
+     "merkez": [
+      37.57,
+      36.95
+     ],
+     "mahalleler": [
+      "İsmetpaşa",
+      "Sütçü İmam",
+      "Kanuni",
+      "Eyüp Sultan",
+      "İsa Divanlı",
+      "Yeniyurt",
+      "Elmalar",
+      "Şeyh Adil"
+     ]
+    },
+    {
+     "ad": "Ekinözü",
+     "merkez": [
+      38.06,
+      37.19
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Elbistan",
+     "merkez": [
+      38.21,
+      37.2
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Göksun",
+     "merkez": [
+      38.02,
+      36.5
+     ],
+     "mahalleler": [
+      "Büyükkızılcık"
+     ]
+    },
+    {
+     "ad": "Nurhak",
+     "merkez": [
+      37.97,
+      37.44
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Onikişubat",
+     "merkez": [
+      37.59,
+      36.9
+     ],
+     "mahalleler": [
+      "Hayrullah",
+      "Kurtlar",
+      "Şehit Abdullah Çavuş",
+      "Şahinkaya",
+      "Yörükselim"
+     ]
+    },
+    {
+     "ad": "Pazarcık",
+     "merkez": [
+      37.49,
+      37.29
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Türkoğlu",
+     "merkez": [
+      37.38,
+      36.85
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Adıyaman",
+   "takma_adlar": [],
+   "merkez": [
+    37.76,
+    38.28
+   ],
+   "ilceler": [
+    {
+     "ad": "Merkez",
+     "merkez": [
+      37.76,
+      38.28
+     ],
+     "mahalleler": [
+      "Alitaşı",
+      "Yeni",
+      "Cumhuriyet",
+      "Siteler",
+      "Yeşilyurt",
+      "Karapınar",
+      "Altınşehir",
+      "Hoca Ömer",
+      "Varlık"
+     ]
+    },
+    {
+     "ad": "Besni",
+     "merkez": [
+      37.69,
+      37.86
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Çelikhan",
+     "merkez": [
+      38.03,
+      38.24
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Gerger",
+     "merkez": [
+      38.03,
+      39.03
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Gölbaşı",
+     "merkez": [
+      37.78,
+      37.64
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kahta",
+     "merkez": [
+      37.78,
+      38.62
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Samsat",
+     "merkez": [
+      37.58,
+      38.48
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Sincik",
+     "merkez": [
+      38.03,
+      38.62
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Tut",
+     "merkez": [
+      37.8,
+      37.91
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Malatya",
+   "takma_adlar": [],
+   "merkez": [
+    38.35,
+    38.31
+   ],
+   "ilceler": [
+    {
+     "ad": "Akçadağ",
+     "merkez": [
+      38.34,
+      37.97
+     ],
+     "mahalleler": [
+      "Çobanuşağı"
+     ]
+    },
+    {
+     "ad": "Arapgir",
+     "merkez": [
+      39.04,
+      38.5
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Arguvan",
+     "merkez": [
+      38.78,
+      38.26
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Battalgazi",
+     "merkez": [
+      38.4,
+      38.36
+     ],
+     "mahalleler": [
+      "Alacakapı",
+      "Zafer",
+      "Karabağlar"
+     ]
+    },
+    {
+     "ad": "Darende",
+     "merkez": [
+      38.55,
+      37.5
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Doğanşehir",
+     "merkez": [
+      38.09,
+      37.88
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Doğanyol",
+     "merkez": [
+      38.31,
+      38.75
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Hekimhan",
+     "merkez": [
+      38.82,
+      37.93
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kale",
+     "merkez": [
+      38.4,
+      38.75
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kuluncak",
+     "merkez": [
+      38.88,
+      37.67
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Pütürge",
+     "merkez": [
+      38.2,
+      38.87
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Yazıhan",
+     "merkez": [
+      38.6,
+      38.18
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Yeşilyurt",
+     "merkez": [
+      38.3,
+      38.25
+     ],
+     "mahalleler": [
+      "Bostanbaşı",
+      "Tecde",
+      "Gündüzbey"
+     ]
+    }
+   ]
+  },
+  {
+   "ad": "Gaziantep",
+   "takma_adlar": [
+    "antep",
+    "g.antep"
+   ],
+   "merkez": [
+    37.07,
+    37.38
+   ],
+   "ilceler": [
+    {
+     "ad": "Araban",
+     "merkez": [
+      37.43,
+      37.69
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "İslahiye",
+     "merkez": [
+      37.03,
+      36.63
+     ],
+     "mahalleler": [
+      "Çamlıca"
+     ]
+    },
+    {
+     "ad": "Karkamış",
+     "merkez": [
+      36.83,
+      38.0
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Nizip",
+     "merkez": [
+      37.01,
+      37.79
+     ],
+     "mahalleler": [
+      "Menderes"
+     ]
+    },
+    {
+     "ad": "Nurdağı",
+     "merkez": [
+      37.18,
+      36.74
+     ],
+     "mahalleler": [
+      "Kurudere",
+      "Sayburun"
+     ]
+    },
+    {
+     "ad": "Oğuzeli",
+     "merkez": [
+      36.96,
+      37.51
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Şahinbey",
+     "merkez": [
+      37.05,
+      37.37
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Şehitkamil",
+     "merkez": [
+      37.08,
+      37.36
+     ],
+     "mahalleler": [
+      "Batıkent",
+      "İbrahimli"
+     ]
+    },
+    {
+     "ad": "Yavuzeli",
+     "merkez": [
+      37.32,
+      37.57
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Osmaniye",
+   "takma_adlar": [],
+   "merkez": [
+    37.07,
+    36.25
+   ],
+   "ilceler": [
+    {
+     "ad": "Bahçe",
+     "merkez": [
+      37.2,
+      36.58
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Düziçi",
+     "merkez": [
+      37.24,
+      36.45
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Hasanbeyli",
+     "merkez": [
+      37.13,
+      36.56
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kadirli",
+     "merkez": [
+      37.37,
+      36.1
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Merkez",
+     "merkez": [
+      37.07,
+      36.25
+     ],
+     "mahalleler": [
+      "Alibeyli",
+      "Fakıuşağı"
+     ]
+    },
+    {
+     "ad": "Sumbas",
+     "merkez": [
+      37.45,
+      36.03
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Toprakkale",
+     "merkez": [
+      37.07,
+      36.15
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Adana",
+   "takma_adlar": [],
+   "merkez": [
+    37.0,
+    35.32
+   ],
+   "ilceler": [
+    {
+     "ad": "Aladağ",
+     "merkez": [
+      37.55,
+      35.4
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Ceyhan",
+     "merkez": [
+      37.03,
+      35.82
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Çukurova",
+     "merkez": [
+      37.04,
+      35.29
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Feke",
+     "merkez": [
+      37.82,
+      35.91
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "İmamoğlu",
+     "merkez": [
+      37.27,
+      35.66
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Karaisalı",
+     "merkez": [
+      37.26,
+      35.06
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Karataş",
+     "merkez": [
+      36.57,
+      35.38
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kozan",
+     "merkez": [
+      37.45,
+      35.82
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Pozantı",
+     "merkez": [
+      37.43,
+      34.87
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Saimbeyli",
+     "merkez": [
+      37.99,
+      36.09
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Sarıçam",
+     "merkez": [
+      37.05,
+      35.43
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Seyhan",
+     "merkez": [
+      36.99,
+      35.32
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Tufanbeyli",
+     "merkez": [
+      38.26,
+      36.22
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Yumurtalık",
+     "merkez": [
+      36.77,
+      35.79
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Yüreğir",
+     "merkez": [
+      36.99,
+      35.36
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Kilis",
+   "takma_adlar": [],
+   "merkez": [
+    36.72,
+    37.12
+   ],
+   "ilceler": [
+    {
+     "ad": "Elbeyli",
+     "merkez": [
+      36.68,
+      37.47
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Merkez",
+     "merkez": [
+      36.72,
+      37.12
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Musabeyli",
+     "merkez": [
+      36.88,
+      36.92
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Polateli",
+     "merkez": [
+      36.84,
+      37.15
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Diyarbakır",
+   "takma_adlar": [],
+   "merkez": [
+    37.92,
+    40.21
+   ],
+   "ilceler": [
+    {
+     "ad": "Bağlar",
+     "merkez": [
+      37.91,
+      40.2
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Bismil",
+     "merkez": [
+      37.85,
+      40.66
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Çermik",
+     "merkez": [
+      38.13,
+      39.45
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Çınar",
+     "merkez": [
+      37.72,
+      40.41
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Çüngüş",
+     "merkez": [
+      38.21,
+      39.29
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Dicle",
+     "merkez": [
+      38.37,
+      40.07
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Eğil",
+     "merkez": [
+      38.26,
+      40.08
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Ergani",
+     "merkez": [
+      38.27,
+      39.76
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Hani",
+     "merkez": [
+      38.41,
+      40.39
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Hazro",
+     "merkez": [
+      38.25,
+      40.78
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kayapınar",
+     "merkez": [
+      37.94,
+      40.17
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kocaköy",
+     "merkez": [
+      38.29,
+      40.5
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kulp",
+     "merkez": [
+      38.5,
+      41.01
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Lice",
+     "merkez": [
+      38.46,
+      40.65
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Silvan",
+     "merkez": [
+      38.14,
+      41.0
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Sur",
+     "merkez": [
+      37.91,
+      40.24
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Yenişehir",
+     "merkez": [
+      37.93,
+      40.21
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Elazığ",
+   "takma_adlar": [],
+   "merkez": [
+    38.67,
+    39.22
+   ],
+   "ilceler": [
+    {
+     "ad": "Ağın",
+     "merkez": [
+      38.94,
+      38.71
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Alacakaya",
+     "merkez": [
+      38.47,
+      39.86
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Arıcak",
+     "merkez": [
+      38.56,
+      40.14
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Baskil",
+     "merkez": [
+      38.57,
+      38.82
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Karakoçan",
+     "merkez": [
+      38.96,
+      40.04
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Keban",
+     "merkez": [
+      38.8,
+      38.74
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Kovancılar",
+     "merkez": [
+      38.72,
+      39.86
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Maden",
+     "merkez": [
+      38.39,
+      39.67
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Merkez",
+     "merkez": [
+      38.67,
+      39.22
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Palu",
+     "merkez": [
+      38.69,
+      39.93
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Sivrice",
+     "merkez": [
+      38.45,
+      39.31
+     ],
+     "mahalleler": []
+    }
+   ]
+  },
+  {
+   "ad": "Şanlıurfa",
+   "takma_adlar": [
+    "urfa"
+   ],
+   "merkez": [
+    37.16,
+    38.79
+   ],
+   "ilceler": [
+    {
+     "ad": "Akçakale",
+     "merkez": [
+      36.71,
+      38.95
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Birecik",
+     "merkez": [
+      37.03,
+      37.98
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Bozova",
+     "merkez": [
+      37.36,
+      38.52
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Ceylanpınar",
+     "merkez": [
+      36.85,
+      40.05
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Eyyübiye",
+     "merkez": [
+      37.15,
+      38.79
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Halfeti",
+     "merkez": [
+      37.25,
+      37.87
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Haliliye",
+     "merkez": [
+      37.17,
+      38.8
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Harran",
+     "merkez": [
+      36.86,
+      39.03
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Hilvan",
+     "merkez": [
+      37.59,
+      38.96
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Karaköprü",
+     "merkez": [
+      37.19,
+      38.79
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Siverek",
+     "merkez": [
+      37.75,
+      39.32
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Suruç",
+     "merkez": [
+      36.98,
+      38.42
+     ],
+     "mahalleler": []
+    },
+    {
+     "ad": "Viranşehir",
+     "merkez": [
+      37.23,
+      39.76
+     ],
+     "mahalleler": []
+    }
+   ]
+  }
+ ]
+}

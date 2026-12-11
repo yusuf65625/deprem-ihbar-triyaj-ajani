@@ -1,0 +1,16 @@
+# MCP sunucusu ve istemcisi
+fastmcp>=4.2,<5
+# Dil modeli: Gemini / Groq / Ollama (OpenAI uyumlu API) ve Claude
+openai>=1.60
+anthropic>=2.20
+# NLP araçları
+rapidfuzz>=3.14
+scikit-learn>=1.6
+joblib>=1.4
+# Terminal arayüzü
+rich>=14
+# Testler
+pytest>=8
+pytest-asyncio>=1.0
+# İsteğe bağlı: Hugging Face verisini indirmek için (scripts/veri_indir.py)
+# datasets>=3

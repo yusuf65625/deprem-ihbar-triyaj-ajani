@@ -1,0 +1,226 @@
+[
+ {
+  "id": "IHB-0001",
+  "zaman": "2023-02-08T09:15:00+03:00",
+  "metin": "ACİL!! Hatay Antakya Odabaşı Mah. Abdi İpekçi Cd. Mavi Konutlar Sitesi Lale Apt. No:12 giriş kat. [İSİM] ve ailesi hala enkaz altında, ses geliyor! Vinç lazım",
+  "il": "Hatay",
+  "ilce": "Antakya",
+  "mahalle": "Odabaşı",
+  "yol": [
+   "Abdi İpekçi Caddesi"
+  ],
+  "bina": [
+   "Mavi Konutlar Sitesi",
+   "Lale Apartmanı"
+  ],
+  "no": "12",
+  "koordinat": null,
+  "aciliyet": "KRITIK",
+  "kategoriler": [
+   "Enkaz Kaldirma"
+  ],
+  "kuyruk": "ACIL_MUDAHALE",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0002",
+  "zaman": "2023-02-08T10:15:00+03:00",
+  "metin": "İsmetpaşa Mah. Gazeteci Ali Çelik Sokak Konak Apartmanı No 7 Dulkadiroğlu/KAHRAMANMARAŞ telefonu çalıyor, 100 saati geçti ekip yok",
+  "il": "Kahramanmaraş",
+  "ilce": "Dulkadiroğlu",
+  "mahalle": "İsmetpaşa",
+  "yol": [
+   "Gazeteci Ali Çelik Sokak"
+  ],
+  "bina": [
+   "Konak Apartmanı"
+  ],
+  "no": "7",
+  "koordinat": null,
+  "aciliyet": "KRITIK",
+  "kategoriler": [
+   "Enkaz Kaldirma"
+  ],
+  "kuyruk": "ACIL_MUDAHALE",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0003",
+  "zaman": "2023-02-08T11:15:00+03:00",
+  "metin": "Adıyaman merkez Alitaşı mahallesi 1227. sokak Menekşe apt B blok ses var termal kamera ve vinç lazım",
+  "il": "Adıyaman",
+  "ilce": "Merkez",
+  "mahalle": "Alitaşı",
+  "yol": [
+   "1227. Sokak"
+  ],
+  "bina": [
+   "Menekşe Apartmanı B Blok"
+  ],
+  "no": null,
+  "koordinat": null,
+  "aciliyet": "KRITIK",
+  "kategoriler": [
+   "Enkaz Kaldirma",
+   "Arama Ekipmani"
+  ],
+  "kuyruk": "ACIL_MUDAHALE",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0004",
+  "zaman": "2023-02-09T12:15:00+03:00",
+  "metin": "Karahüseyinli mahallesi Alev Sitesi no 46 İskenderun acil çadır ihtiyacı var, 3 aile dışarıda",
+  "il": "Hatay",
+  "ilce": "İskenderun",
+  "mahalle": "Karahüseyinli",
+  "yol": null,
+  "bina": [
+   "Alev Sitesi"
+  ],
+  "no": "46",
+  "koordinat": null,
+  "aciliyet": "ORTA",
+  "kategoriler": [
+   "Barınma"
+  ],
+  "kuyruk": "IHTIYAC",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0005",
+  "zaman": "2023-02-09T13:15:00+03:00",
+  "metin": "Karabağlar Mahallesi Fatih Caddesi Karaman Küme Evleri No 10 Battalgazi/MALATYA çadır lazım insanlar sokakta kalıyor çocuklar üşüyor",
+  "il": "Malatya",
+  "ilce": "Battalgazi",
+  "mahalle": "Karabağlar",
+  "yol": [
+   "Fatih Caddesi"
+  ],
+  "bina": [
+   "Karaman Küme Evleri"
+  ],
+  "no": "10",
+  "koordinat": null,
+  "aciliyet": "YUKSEK",
+  "kategoriler": [
+   "Barınma",
+   "Isinma"
+  ],
+  "kuyruk": "IHTIYAC",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0006",
+  "zaman": "2023-02-09T14:15:00+03:00",
+  "metin": "Kurudere mahallesi Mustafa Taşar caddesi no 13 Nurdağı Gaziantep acil kömür ve soba lazım çocuklar ısınamıyor",
+  "il": "Gaziantep",
+  "ilce": "Nurdağı",
+  "mahalle": "Kurudere",
+  "yol": [
+   "Mustafa Taşar Caddesi"
+  ],
+  "bina": null,
+  "no": "13",
+  "koordinat": null,
+  "aciliyet": "YUKSEK",
+  "kategoriler": [
+   "Isinma"
+  ],
+  "kuyruk": "IHTIYAC",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0007",
+  "zaman": "2023-02-09T15:15:00+03:00",
+  "metin": "Teyitli: Hatay Defne Samankaya Mahallesi'nde acil gıda ve ısınma ihtiyacı var, çocuk ve yaşlı çok",
+  "il": "Hatay",
+  "ilce": "Defne",
+  "mahalle": "Samankaya",
+  "yol": null,
+  "bina": null,
+  "no": null,
+  "koordinat": null,
+  "aciliyet": "YUKSEK",
+  "kategoriler": [
+   "Yemek",
+   "Isinma"
+  ],
+  "kuyruk": "IHTIYAC",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0008",
+  "zaman": "2023-02-10T16:15:00+03:00",
+  "metin": "GAZİANTEP/ŞEHİTKAMİL Batıkent Mah. Kürşat Tüzmen Bulvarı Emre Apt No:8 hala yeterli ekipmanla ekip yok, sesler geliyor",
+  "il": "Gaziantep",
+  "ilce": "Şehitkamil",
+  "mahalle": "Batıkent",
+  "yol": [
+   "Kürşat Tüzmen Bulvarı"
+  ],
+  "bina": [
+   "Emre Apartmanı"
+  ],
+  "no": "8",
+  "koordinat": null,
+  "aciliyet": "KRITIK",
+  "kategoriler": [
+   "Enkaz Kaldirma"
+  ],
+  "kuyruk": "ACIL_MUDAHALE",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0009",
+  "zaman": "2023-02-10T17:15:00+03:00",
+  "metin": "Binadan hala sesler geliyor! Hayrullah Mahallesi 33027 sokak Didem apartmanı Onikişubat/Kahramanmaraş",
+  "il": "Kahramanmaraş",
+  "ilce": "Onikişubat",
+  "mahalle": "Hayrullah",
+  "yol": [
+   "33027 Sokak"
+  ],
+  "bina": [
+   "Didem Apartmanı"
+  ],
+  "no": null,
+  "koordinat": null,
+  "aciliyet": "KRITIK",
+  "kategoriler": [
+   "Enkaz Kaldirma"
+  ],
+  "kuyruk": "ACIL_MUDAHALE",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ },
+ {
+  "id": "IHB-0010",
+  "zaman": "2023-02-10T18:15:00+03:00",
+  "metin": "Hatay/Kırıkhan Mimar Sinan mahallesi Kumru sokak çadıra ihtiyaç var küçük çocuklar var",
+  "il": "Hatay",
+  "ilce": "Kırıkhan",
+  "mahalle": "Mimar Sinan",
+  "yol": [
+   "Kumru Sokak"
+  ],
+  "bina": null,
+  "no": null,
+  "koordinat": null,
+  "aciliyet": "ORTA",
+  "kategoriler": [
+   "Barınma"
+  ],
+  "kuyruk": "IHTIYAC",
+  "eslesen_ihbar_id": null,
+  "not": "örnek (sentetik, anonim) kayıt"
+ }
+]
