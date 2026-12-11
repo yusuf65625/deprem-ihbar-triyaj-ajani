@@ -55,9 +55,23 @@ def degerlendir(s: dict, d: GorevDurumu) -> tuple[bool, list[str]]:
         kuyruk = kayitlar[-1]["kuyruk"] if kayitlar else None
         if kuyruk != b["kuyruk"]:
             notlar.append(f"kuyruk {kuyruk} (beklenen {b['kuyruk']})")
+    if "ekip" in b:
+        ekip = ekip_sonucu([{"arac": a.arac, "basarili": a.basarili, "sonuc": a.sonuc} for a in d.adimlar])
+        if ekip != b["ekip"]:
+            notlar.append(f"ekip {ekip or 'atanmadı'} (beklenen {b['ekip']})")
     if d.hata_sayisi < b.get("en_az_hata", 0):
         notlar.append("beklenen araç hatası oluşmadı")
     return not notlar, notlar
+
+
+def ekip_sonucu(adimlar: list[dict]) -> str | None:
+    """Son başarılı ekip_ata çağrısının sonucu: atandi_yerel | atandi_alternatif | beklemede | kapasite_dolu."""
+    son = next((a["sonuc"] for a in reversed(adimlar) if a["arac"] == "ekip_ata" and a["basarili"]), None)
+    if not isinstance(son, dict):
+        return None
+    if son.get("atandi"):
+        return "atandi_alternatif" if son.get("bolge_disi_destek") else "atandi_yerel"
+    return son.get("durum")
 
 
 def llm_hata_ozeti(metin: str, azami: int = 320) -> str:
@@ -96,10 +110,16 @@ async def senaryo_calistir(s: dict, llm) -> dict:
     depo_sifirla()
     eski = {k: os.environ.get(k) for k in s.get("ortam", {})}
     os.environ.update(s.get("ortam", {}))
+    yanit = s.get("kullanici_yaniti")
+
+    async def soru_yanitla(mesaj: str, sema: dict) -> dict | None:
+        return yanit  # senaryodaki hazır yanıt; yoksa kullanıcı yanıt vermemiş sayılır
+
     try:
-        async with MCPIstemci() as mcp:
+        async with MCPIstemci(soru_yanitlayici=soru_yanitla) as mcp:
             ajan = TriyajAjani(llm, mcp)
             d = await ajan.calistir(s["istek"])
+            sorular = list(mcp.sorular)
     finally:
         for k, v in eski.items():
             if v is None:
@@ -108,7 +128,7 @@ async def senaryo_calistir(s: dict, llm) -> dict:
                 os.environ[k] = v
     basarili, notlar = degerlendir(s, d)
     return {"senaryo": s, "basarili": basarili, "notlar": notlar, "durum": d.ozet(),
-            "model": f"{llm.saglayici} / {llm.model}"}
+            "sorular": sorular, "model": f"{llm.saglayici} / {llm.model}"}
 
 
 def tablo(sonuclar: list[dict]) -> str:
@@ -127,6 +147,12 @@ def tablo(sonuclar: list[dict]) -> str:
         for a in d["adimlar"]:
             if a["arac"] == "ihbar_kaydet" and a["basarili"]:
                 kayit = f" → {a['sonuc']['kuyruk']}"
+            if a["arac"] == "adres_netlestir" and a["basarili"]:
+                kayit += " (adres kullanıcıdan)" if a["sonuc"].get("durum") == "tamamlandi" else " (kullanıcı adresi bilmiyor)"
+        ekip = ekip_sonucu(d["adimlar"])
+        if ekip:
+            kayit += {"atandi_yerel": ", yerel ekip", "atandi_alternatif": ", başka ilçeden ekip",
+                      "beklemede": ", bekleme listesi", "kapasite_dolu": ", ekip atanamadı"}.get(ekip, "")
         sonuc = "Başarılı" if r["basarili"] else "Başarısız"
         not_ = "; ".join(r["notlar"]) or f"{d['tur_sayisi']} tur{kayit}"
         satirlar.append(f"| {s['no']} | {s['kategori']} | {istek} | {araclar} | {sonuc} | {not_} |")

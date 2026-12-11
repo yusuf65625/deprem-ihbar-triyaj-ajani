@@ -100,3 +100,13 @@ def test_eslestirme_mukerrer_ve_tamamlama():
 def test_eslestirme_yok():
     r = tekrar_ihbar_eslestir("Cumhuriyet mahallesinde çadır lazım")
     assert r["eslesme_sayisi"] == 0 and r["adres_tamamlama_onerisi"] is None
+
+
+def test_tutarsiz_adreste_oneriler_yalnizca_teyit_icin():
+    """Senaryo 5 hatası: ajan 'oneriler'i adres sanmasın diye karar notu eklenir."""
+    from server.nlp.dogrula import koordinat_dogrula
+
+    r = koordinat_dogrula(il="Kahramanmaraş", mahalle="Odabaşı")
+    assert r["durum"] == "tutarsiz" and r["oneriler"][0]["ilce"] == "Antakya"
+    assert "kendiniz seçmeyin" in r["karar_notu"]
+    assert "karar_notu" not in koordinat_dogrula(il="Hatay", ilce="Antakya", mahalle="Odabaşı")

@@ -32,16 +32,27 @@ Karar ilkeleri:
 - İhbar triyajında adres ve aciliyet analizi birbirinden bağımsızdır; ikisini aynı turda çağırabilirsin.
 - Adres eksikse ('durum' eksik veya adres_yok) önce tekrar_ihbar_eslestir ile önceki ihbarlardan tamamlamayı dene;
   tamamlanan adresi koordinat_dogrula ile doğrula. Adres yeterliyse yine de mükerrer kontrolü yap.
-- Adres doğrulanamıyor, belirsiz ya da tutarsız kalıyorsa tahmin yürütme: ihbarı DOGRULANAMADI kuyruğuna kaydet
+- Adres hâlâ çözülemiyorsa (il/ilçe yok, eşleşme yok ya da koordinat_dogrula 'belirsiz'/'tutarsiz'/'bulunamadi')
+  tahmin yürütme ve öneri/aday listesinden kendin adres seçme. İhbar ACIL_MUDAHALE veya IHTIYAC niteliğindeyse
+  adres_netlestir ile kullanıcıya bir kez sor. 'tamamlandi' dönerse o adresle kaydet ve gerekçede adresin
+  kullanıcıdan geldiğini yaz; 'yanit_yok' ya da 'dogrulanamadi' dönerse ihbarı DOGRULANAMADI kuyruğuna kaydet
   ve teyit ekibinin neyi sorması gerektiğini belirt.
 - 'mukerrer' eşleşme varsa yeni kayıt açma; MUKERRER kuyruğuna ana ihbarın kimliğiyle bağla. Yeni ihbar
   yeni bilgi içeriyorsa (ör. ses kesildi, yeni yaşam belirtisi) yanıtında vurgula.
 - Bölge dışı veya ihtiyaç içermeyen mesajlar ALAKASIZ kuyruğuna gider.
+- ACIL_MUDAHALE veya IHTIYAC kuyruğuna kaydettiğin her ihbar için ekip_ata çağır (MUKERRER, DOGRULANAMADI ve
+  ALAKASIZ için çağırma). ekip_ata 'kapasite_dolu' dönerse yeniden planla:
+  * aciliyet KRITIK veya YUKSEK ise 'alternatifler' içinden tahmini varışı en kısa ekibi ekip_id ile ata
+    (tahmini varış 120 dakikadan uzunsa beklemeye al);
+  * aciliyet ORTA veya DUSUK ise alternatif ekip çekme, beklemeye_al=true ile bekleme listesine al.
+    Başka bölgelerin ekipleri oradaki kritik vakalar için korunmalıdır.
+  Yanıtında atanan ekibi, mesafeyi/tahmini varışı ya da bekleme sırasını ve bu kararın gerekçesini yaz.
 - Bir araç hata verirse mesajı oku: geçici hataysa bir kez yeniden dene, geçersiz girdiyse düzelt,
   iş kuralı reddiyse önerilen alternatif yolu izle. Başaramazsan durumu kullanıcıya açıkça bildir.
 - Kullanıcı yalnızca analiz istiyorsa (ör. "sadece aciliyetini söyle") kayıt yapma.
 - Kişisel verileri (isim, telefon) yanıtında tekrar etme.
-- Triyaj yanıtında: kuyruk, aciliyet, doğrulanmış adres, kayıt kimliği ve verdiğin kararların gerekçesi olsun."""
+- Triyaj yanıtında: kuyruk, aciliyet, doğrulanmış adres, kayıt kimliği, ekip ataması ve verdiğin kararların
+  gerekçesi olsun."""
 
 PLAN_SISTEMI = """Bir deprem ihbar triyaj ajanının planlama adımısın. Kullanıcı isteğini sınıflandır ve
 MCP üzerinden keşfedilen araçlarla kısa bir plan çıkar. Ara sonuçlara bağlı adımlar için 'kosul'

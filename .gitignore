@@ -6,6 +6,7 @@ venv/
 logs/
 .pytest_cache/
 data/kayitlar.json
+data/kayitlar_ekipler.json
 data/hf_intent_*.jsonl
 data/kategori_modeli.joblib
 eval/sonuclar.json

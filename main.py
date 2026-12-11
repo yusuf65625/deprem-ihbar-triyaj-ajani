@@ -4,7 +4,9 @@ Kullanım:
   python main.py                         # etkileşimli mod
   python main.py --istek "…ihbar…"       # tek istek
   python main.py --senaryo 3             # eval/senaryolar.json içindeki 3. senaryo
-  python main.py --sifirla               # ihbar deposunu örnek kayıtlara sıfırla
+  python main.py --sifirla               # ihbar deposunu ve ekipleri örnek verilere sıfırla
+
+Sunucu bir ihbarın adresini çözemezse (adres_netlestir) terminalde il/ilçe/mahalle sorulur.
 """
 
 from __future__ import annotations
@@ -12,11 +14,13 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
 from rich.console import Console
 from rich.panel import Panel
+from rich.prompt import Prompt
 from rich.table import Table
 
 from agent.ajan import TriyajAjani
@@ -68,6 +72,21 @@ def _kisa(veri, arac: str) -> str:
         return s
     if arac == "ihbar_kaydet":
         return json.dumps(veri, ensure_ascii=False)[:300]
+    if arac == "adres_netlestir":
+        if veri["durum"] == "tamamlandi":
+            a = {k: v for k, v in veri["adres"].items() if v and k != "koordinat"}
+            return f"durum=tamamlandi (kullanıcıdan, {veri['soru_sayisi']} soru) adres={json.dumps(a, ensure_ascii=False)} doğrulama={veri['dogrulama']}"
+        return f"durum={veri['durum']} | {veri.get('aciklama', '')}"
+    if arac == "ekip_ata":
+        if veri["atandi"]:
+            e = veri["ekip"]
+            yer = "BAŞKA BÖLGEDEN DESTEK" if veri.get("bolge_disi_destek") else "yerel ekip"
+            return (f"{veri['durum']}: {e['ad']} ({e['ekip_id']}, {yer}) "
+                    f"{e.get('mesafe_km', '?')} km, tahmini varış {e.get('tahmini_varis_dk', '?')} dk")
+        if veri["durum"] == "kapasite_dolu":
+            alt = ", ".join(f"{x['ekip_id']} {x.get('mesafe_km', '?')} km/{x.get('tahmini_varis_dk', '?')} dk" for x in veri["alternatifler"])
+            return f"[yellow]kapasite_dolu[/] ({veri['ekip_turu']}, ilçedeki ekipler dolu) | alternatifler: {alt or 'yok'}"
+        return f"beklemede: sıra {veri['bekleme_sirasi']} ({veri['ekip_turu']})"
     if arac == "kuyruk_ozeti":
         return f"toplam={veri['toplam']} {json.dumps(veri['kuyruklar'], ensure_ascii=False)}"
     return json.dumps(veri, ensure_ascii=False)[:300]
@@ -118,10 +137,32 @@ def _llm():
     return llm
 
 
-async def calistir(istekler: list[str], planlama: bool) -> list:
+def _sor(mesaj: str, sema: dict, oneriler: dict) -> dict | None:
+    konsol.print(Panel(mesaj, title="❓ Sunucu kullanıcıdan bilgi istiyor (MCP elicitation)", border_style="magenta"))
+    konsol.print("[dim]Bilmiyorsanız zorunlu alanı boş bırakıp Enter'a basın (yanıt verilmemiş sayılır).[/]")
+    yanit: dict = {}
+    for alan, ozellik in sema.get("properties", {}).items():
+        oneri = str(oneriler.get(alan) or ozellik.get("default") or "")
+        deger = Prompt.ask(f"  {ozellik.get('title', alan)}", default=oneri, show_default=bool(oneri), console=konsol).strip()
+        if not deger and alan in sema.get("required", []):
+            konsol.print("[yellow]Zorunlu alan boş: soru yanıtlanmadı sayılıyor.[/]")
+            return None
+        if deger:
+            yanit[alan] = deger
+    return yanit or None
+
+
+def soru_yanitlayici(oneriler: dict | None = None):
+    """MCP elicitation isteklerini terminalde kullanıcıya soran işleyici (senaryoda öneri varsayılan gelir)."""
+    async def yanitla(mesaj: str, sema: dict) -> dict | None:
+        return await asyncio.to_thread(_sor, mesaj, sema, oneriler or {})
+    return yanitla
+
+
+async def calistir(istekler: list[str], planlama: bool, oneriler: dict | None = None) -> list:
     llm = _llm()
     sonuclar = []
-    async with MCPIstemci() as mcp:
+    async with MCPIstemci(soru_yanitlayici=soru_yanitlayici(oneriler)) as mcp:
         ajan = TriyajAjani(llm, mcp, bildir=bildir, planlama=planlama)
         await ajan.hazirla()
         for istek in istekler:
@@ -138,7 +179,7 @@ async def calistir(istekler: list[str], planlama: bool) -> list:
 
 async def etkilesimli(planlama: bool) -> None:
     llm = _llm()
-    async with MCPIstemci() as mcp:
+    async with MCPIstemci(soru_yanitlayici=soru_yanitlayici()) as mcp:
         ajan = TriyajAjani(llm, mcp, bildir=bildir, planlama=planlama)
         await ajan.hazirla()
         konsol.print("[bold]İhbar metnini ya da sorunuzu yazın (çıkmak için: q)[/]")
@@ -161,7 +202,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Deprem ihbar triyaj ajanı (MCP + LLM)")
     p.add_argument("--istek", help="Tek bir istek çalıştır")
     p.add_argument("--senaryo", type=int, help="eval/senaryolar.json içindeki senaryo numarası")
-    p.add_argument("--sifirla", action="store_true", help="İhbar deposunu örnek kayıtlara sıfırla")
+    p.add_argument("--sifirla", action="store_true", help="İhbar deposunu ve ekipleri örnek verilere sıfırla")
     p.add_argument("--plansiz", action="store_true", help="Ön planlama adımını kapat (tamamen reaktif ajan)")
     a = p.parse_args()
 
@@ -169,7 +210,7 @@ def main() -> None:
         from server.nlp.kayit import depo_sifirla
 
         depo_sifirla()
-        konsol.print("[green]İhbar deposu sıfırlandı (10 örnek kayıt).[/]")
+        konsol.print("[green]İhbar deposu (10 örnek kayıt) ve ekip durumu sıfırlandı.[/]")
         if not (a.istek or a.senaryo):
             return
     if a.istek:
@@ -179,8 +220,14 @@ def main() -> None:
         s = next((x for x in senaryolar if x["no"] == a.senaryo), None)
         if s is None:
             sys.exit(f"Senaryo {a.senaryo} bulunamadı.")
-        konsol.print(f"[bold]Senaryo {s['no']}: {s['baslik']}[/]")
-        asyncio.run(calistir([s["istek"]], not a.plansiz))
+        from server.nlp.kayit import depo_sifirla
+
+        depo_sifirla()  # senaryolar örnek verilerle başlar (eval ile aynı koşullar)
+        os.environ.update(s.get("ortam", {}))  # ör. hata simülasyonu
+        konsol.print(f"[bold]Senaryo {s['no']}: {s['baslik']}[/] [dim](depo ve ekipler örnek verilere sıfırlandı)[/]")
+        if s.get("kullanici_yaniti"):
+            konsol.print(f"[dim]Sunucu soru sorarsa önerilen yanıt: {json.dumps(s['kullanici_yaniti'], ensure_ascii=False)} (Enter ile kabul)[/]")
+        asyncio.run(calistir([s["istek"]], not a.plansiz, oneriler=s.get("kullanici_yaniti")))
     else:
         asyncio.run(etkilesimli(not a.plansiz))
 

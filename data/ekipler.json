@@ -1,0 +1,356 @@
+{
+ "_aciklama": "Kurgusal ekip listesi (gerçek kurum/ekip değildir). kapasite: aynı anda üstlenebileceği görev sayısı; gorevler: bu sistemden atanan ihbarlar; harici_gorev: sistem dışından gelen görevlerle dolu kapasite.",
+ "ekipler": [
+  {
+   "id": "AK-ANT-1",
+   "ad": "Antakya Arama-Kurtarma 1",
+   "tur": "arama_kurtarma",
+   "il": "Hatay",
+   "ilce": "Antakya",
+   "kapasite": 2,
+   "gorevler": [
+    "IHB-0001"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-DEF-1",
+   "ad": "Defne Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Hatay",
+   "ilce": "Defne",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-ISK-1",
+   "ad": "İskenderun Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Hatay",
+   "ilce": "İskenderun",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 1
+  },
+  {
+   "id": "AK-KRK-1",
+   "ad": "Kırıkhan Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Hatay",
+   "ilce": "Kırıkhan",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-DUL-1",
+   "ad": "Dulkadiroğlu Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Kahramanmaraş",
+   "ilce": "Dulkadiroğlu",
+   "kapasite": 1,
+   "gorevler": [
+    "IHB-0002"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-ONI-1",
+   "ad": "Onikişubat Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Kahramanmaraş",
+   "ilce": "Onikişubat",
+   "kapasite": 1,
+   "gorevler": [
+    "IHB-0009"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-TRK-1",
+   "ad": "Türkoğlu Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Kahramanmaraş",
+   "ilce": "Türkoğlu",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-PZR-1",
+   "ad": "Pazarcık Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Kahramanmaraş",
+   "ilce": "Pazarcık",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-ADY-1",
+   "ad": "Adıyaman Merkez Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Adıyaman",
+   "ilce": "Merkez",
+   "kapasite": 2,
+   "gorevler": [
+    "IHB-0003"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-BTG-1",
+   "ad": "Battalgazi Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Malatya",
+   "ilce": "Battalgazi",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-YSL-1",
+   "ad": "Yeşilyurt Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Malatya",
+   "ilce": "Yeşilyurt",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-SHK-1",
+   "ad": "Şehitkamil Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Gaziantep",
+   "ilce": "Şehitkamil",
+   "kapasite": 1,
+   "gorevler": [
+    "IHB-0008"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-NUR-1",
+   "ad": "Nurdağı Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Gaziantep",
+   "ilce": "Nurdağı",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "AK-OSM-1",
+   "ad": "Osmaniye Arama-Kurtarma",
+   "tur": "arama_kurtarma",
+   "il": "Osmaniye",
+   "ilce": "Merkez",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "SAG-ANT-1",
+   "ad": "Antakya Sağlık Ekibi",
+   "tur": "saglik",
+   "il": "Hatay",
+   "ilce": "Antakya",
+   "kapasite": 2,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "SAG-ISK-1",
+   "ad": "İskenderun Sağlık Ekibi",
+   "tur": "saglik",
+   "il": "Hatay",
+   "ilce": "İskenderun",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "SAG-DUL-1",
+   "ad": "Dulkadiroğlu Sağlık Ekibi",
+   "tur": "saglik",
+   "il": "Kahramanmaraş",
+   "ilce": "Dulkadiroğlu",
+   "kapasite": 2,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "SAG-ADY-1",
+   "ad": "Adıyaman Sağlık Ekibi",
+   "tur": "saglik",
+   "il": "Adıyaman",
+   "ilce": "Merkez",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "SAG-BTG-1",
+   "ad": "Battalgazi Sağlık Ekibi",
+   "tur": "saglik",
+   "il": "Malatya",
+   "ilce": "Battalgazi",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "SAG-SHK-1",
+   "ad": "Şehitkamil Sağlık Ekibi",
+   "tur": "saglik",
+   "il": "Gaziantep",
+   "ilce": "Şehitkamil",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-ANT-1",
+   "ad": "Antakya Lojistik",
+   "tur": "lojistik",
+   "il": "Hatay",
+   "ilce": "Antakya",
+   "kapasite": 3,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-DEF-1",
+   "ad": "Defne Lojistik",
+   "tur": "lojistik",
+   "il": "Hatay",
+   "ilce": "Defne",
+   "kapasite": 2,
+   "gorevler": [
+    "IHB-0007"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-ISK-1",
+   "ad": "İskenderun Lojistik",
+   "tur": "lojistik",
+   "il": "Hatay",
+   "ilce": "İskenderun",
+   "kapasite": 2,
+   "gorevler": [
+    "IHB-0004"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-KRK-1",
+   "ad": "Kırıkhan Lojistik",
+   "tur": "lojistik",
+   "il": "Hatay",
+   "ilce": "Kırıkhan",
+   "kapasite": 1,
+   "gorevler": [
+    "IHB-0010"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-DUL-1",
+   "ad": "Dulkadiroğlu Lojistik",
+   "tur": "lojistik",
+   "il": "Kahramanmaraş",
+   "ilce": "Dulkadiroğlu",
+   "kapasite": 2,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-ONI-1",
+   "ad": "Onikişubat Lojistik",
+   "tur": "lojistik",
+   "il": "Kahramanmaraş",
+   "ilce": "Onikişubat",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 1
+  },
+  {
+   "id": "LOJ-ADY-1",
+   "ad": "Adıyaman Lojistik",
+   "tur": "lojistik",
+   "il": "Adıyaman",
+   "ilce": "Merkez",
+   "kapasite": 2,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-BTG-1",
+   "ad": "Battalgazi Lojistik",
+   "tur": "lojistik",
+   "il": "Malatya",
+   "ilce": "Battalgazi",
+   "kapasite": 2,
+   "gorevler": [
+    "IHB-0005"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-YSL-1",
+   "ad": "Yeşilyurt Lojistik",
+   "tur": "lojistik",
+   "il": "Malatya",
+   "ilce": "Yeşilyurt",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-NUR-1",
+   "ad": "Nurdağı Lojistik",
+   "tur": "lojistik",
+   "il": "Gaziantep",
+   "ilce": "Nurdağı",
+   "kapasite": 1,
+   "gorevler": [
+    "IHB-0006"
+   ],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-ISL-1",
+   "ad": "İslahiye Lojistik",
+   "tur": "lojistik",
+   "il": "Gaziantep",
+   "ilce": "İslahiye",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-SHK-1",
+   "ad": "Şehitkamil Lojistik",
+   "tur": "lojistik",
+   "il": "Gaziantep",
+   "ilce": "Şehitkamil",
+   "kapasite": 2,
+   "gorevler": [],
+   "harici_gorev": 0
+  },
+  {
+   "id": "LOJ-OSM-1",
+   "ad": "Osmaniye Lojistik",
+   "tur": "lojistik",
+   "il": "Osmaniye",
+   "ilce": "Merkez",
+   "kapasite": 1,
+   "gorevler": [],
+   "harici_gorev": 0
+  }
+ ],
+ "bekleme": []
+}

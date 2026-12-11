@@ -3,17 +3,20 @@
 Çalıştırma (stdio):   python -m server.triyaj_server
 MCP Inspector ile:     fastmcp dev server/triyaj_server.py
 
-Sunulan araçlar (6):
+Sunulan araçlar (8):
   adres_cikar            Türkçe adres NER + kişisel veri maskeleme
   aciliyet_siniflandir   ihtiyaç kategorileri + aciliyet seviyesi (gerekçeli)
   tekrar_ihbar_eslestir  kayıtlı ihbarlarla benzerlik, eksik adres tamamlama
   koordinat_dogrula      il/ilçe/mahalle tutarlılığı + koordinat (gazetteer)
+  adres_netlestir        adres çözülemezse kullanıcıya sorar (MCP elicitation) ve yanıtı doğrular
   ihbar_kaydet           ihbarı triyaj kuyruğuna kaydeder (iş kuralları sunucuda)
-  kuyruk_ozeti           kuyrukların durumu
+  ekip_ata               sınırlı kapasiteli ekiplerden atama; dolu ise alternatifleri listeler
+  kuyruk_ozeti           kuyrukların ve ekiplerin durumu
 """
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -24,12 +27,14 @@ from pydantic import Field
 # "python server/triyaj_server.py" ile de çalışabilmesi için proje kökünü ekle
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fastmcp import FastMCP  # noqa: E402
+import mcp_types  # noqa: E402
+from fastmcp import Context, FastMCP  # noqa: E402
 from fastmcp.exceptions import ToolError  # noqa: E402
 
 from server.nlp import aciliyet as _aciliyet  # noqa: E402
 from server.nlp import adres as _adres  # noqa: E402
 from server.nlp import dogrula as _dogrula  # noqa: E402
+from server.nlp import ekip as _ekip  # noqa: E402
 from server.nlp import eslestir as _eslestir  # noqa: E402
 from server.nlp import kayit as _kayit  # noqa: E402
 from server.nlp.metin import kisisel_veri_maskele  # noqa: E402
@@ -42,7 +47,8 @@ mcp = FastMCP(
         "Deprem sonrası sosyal medya ihbarlarını (Türkçe) triyaj eden araçlar. "
         "Tipik akış: adres_cikar ve aciliyet_siniflandir ile ihbarı analiz et; adres eksikse "
         "tekrar_ihbar_eslestir ile önceki ihbarlardan tamamla; koordinat_dogrula ile adresi doğrula; "
-        "ihbar_kaydet ile uygun kuyruğa kaydet. Her ihbar için tüm araçlar gerekmez."
+        "adres hâlâ çözülemiyorsa adres_netlestir ile kullanıcıya sor; ihbar_kaydet ile uygun kuyruğa kaydet; "
+        "ACIL_MUDAHALE/IHTIYAC kayıtlarına ekip_ata ile ekip ata. Her ihbar için tüm araçlar gerekmez."
     ),
 )
 
@@ -138,6 +144,76 @@ def koordinat_dogrula(
         raise ToolError(str(e)) from e
 
 
+ADRES_SEMASI_ALANLARI = {
+    "il": {"type": "string", "title": "İl", "description": "Örn. Hatay"},
+    "ilce": {"type": "string", "title": "İlçe", "description": "Örn. Defne"},
+    "mahalle": {"type": "string", "title": "Mahalle (biliniyorsa)", "description": "Boş bırakılabilir"},
+}
+AZAMI_SORU = 2
+
+
+def _adres_sorusu(metin: str, eksik: list[str] | None, bilinen: dict, onceki_hata: str | None) -> mcp_types.ElicitRequest:
+    ozet, _ = kisisel_veri_maskele(metin)
+    ozet = ozet if len(ozet) <= 160 else ozet[:157] + "…"
+    mesaj = (f"{onceki_hata} Lütfen tekrar yazın." if onceki_hata else
+             f"Bu ihbarın adresi çözülemedi: \"{ozet}\"" + (f" (eksik: {', '.join(eksik)})" if eksik else "") +
+             ". İhbarın geldiği il ve ilçeyi (biliyorsanız mahalleyi) yazın. Bilmiyorsanız reddedin.")
+    alanlar = {k: dict(v, **({"default": bilinen[k]} if bilinen.get(k) else {})) for k, v in ADRES_SEMASI_ALANLARI.items()}
+    sema = {"type": "object", "properties": alanlar, "required": ["il", "ilce"]}
+    return mcp_types.ElicitRequest(params=mcp_types.ElicitRequestFormParams(message=mesaj, requested_schema=sema))
+
+
+@mcp.tool(meta={"kullanici_etkilesimi": True})
+async def adres_netlestir(
+    metin: Annotated[str, Field(description="Adresi çözülemeyen ihbarın metni.")],
+    eksik_alanlar: Annotated[list[str] | None, Field(description="adres_cikar'ın bildirdiği eksik alanlar.")] = None,
+    bilinen_il: Annotated[str | None, Field(description="Metinden çıkarılabilen il (varsa); soruda önerilir.")] = None,
+    bilinen_ilce: Annotated[str | None, Field(description="Metinden çıkarılabilen ilçe (varsa).")] = None,
+    bilinen_mahalle: Annotated[str | None, Field(description="Metinden çıkarılabilen mahalle (varsa).")] = None,
+    ctx: Context = None,
+) -> dict:
+    """Adres çözülemediğinde kullanıcıya (ihbar operatörüne) il/ilçe/mahalleyi sorar ve yanıtı doğrular.
+
+    MCP elicitation ile çalışır: istemci kullanıcıya bir form gösterir. Yalnızca adres_cikar,
+    tekrar_ihbar_eslestir ve koordinat_dogrula ile adres hâlâ belirlenemiyorsa kullanın.
+    Dönen 'durum': 'tamamlandi' (adres doğrulandı; 'adres' alanındaki il/ilçe/mahalle ile
+    kaydedin), 'yanit_yok' (kullanıcı bilmiyor/reddetti; DOGRULANAMADI kuyruğuna kaydedin)
+    veya 'dogrulanamadi' (verilen adres sözlükte doğrulanamadı; DOGRULANAMADI kuyruğuna kaydedin).
+    """
+    _hata_simule("adres_netlestir")
+    metin = _metin_kontrol(metin)
+    bilinen = {"il": bilinen_il, "ilce": bilinen_ilce, "mahalle": bilinen_mahalle}
+    yanitlar = ctx.input_responses if ctx is not None else None
+    deneme = json.loads(ctx.request_state)["deneme"] if ctx is not None and ctx.request_state else 0
+
+    if not yanitlar or "adres" not in yanitlar:  # ilk tur: soruyu gönder
+        return mcp_types.InputRequiredResult(
+            input_requests={"adres": _adres_sorusu(metin, eksik_alanlar, bilinen, None)},
+            request_state=json.dumps({"deneme": 1}),
+        )
+
+    yanit = yanitlar["adres"]
+    icerik = getattr(yanit, "content", None) or {}
+    if getattr(yanit, "action", None) != "accept" or not (icerik.get("il") or icerik.get("ilce")):
+        return {"durum": "yanit_yok", "soru_sayisi": deneme,
+                "aciklama": "Kullanıcı adres bilgisi vermedi. İhbarı DOGRULANAMADI kuyruğuna kaydedin."}
+
+    verilen = {k: (str(icerik.get(k) or "").strip() or None) for k in ("il", "ilce", "mahalle")}
+    kontrol = _dogrula.koordinat_dogrula(**verilen)
+    if kontrol["durum"] in ("dogrulandi", "kismi") and kontrol.get("ilce"):
+        return {"durum": "tamamlandi", "kaynak": "kullanici", "soru_sayisi": deneme, "kullanici_yaniti": verilen,
+                "adres": {k: kontrol.get(k) for k in ("il", "ilce", "mahalle", "koordinat")},
+                "dogrulama": kontrol["durum"]}
+    if deneme < AZAMI_SORU:  # yanıt doğrulanamadı: bir kez daha sor
+        hata = f"Verdiğiniz adres doğrulanamadı ({kontrol['durum']}: {kontrol.get('aciklama', '').rstrip('.')})."
+        return mcp_types.InputRequiredResult(
+            input_requests={"adres": _adres_sorusu(metin, eksik_alanlar, verilen, hata)},
+            request_state=json.dumps({"deneme": deneme + 1}),
+        )
+    return {"durum": "dogrulanamadi", "soru_sayisi": deneme, "kullanici_yaniti": verilen, "dogrulama": kontrol,
+            "aciklama": "Kullanıcının verdiği adres doğrulanamadı. İhbarı DOGRULANAMADI kuyruğuna kaydedin."}
+
+
 KuyrukAdi = Literal["ACIL_MUDAHALE", "IHTIYAC", "DOGRULANAMADI", "MUKERRER", "ALAKASIZ"]
 AciliyetAdi = Literal["KRITIK", "YUKSEK", "ORTA", "DUSUK", "ALAKASIZ"]
 
@@ -213,11 +289,33 @@ def ihbar_kaydet(
 
 
 @mcp.tool
+def ekip_ata(
+    ihbar_id: Annotated[str, Field(description="ACIL_MUDAHALE veya IHTIYAC kuyruğundaki ihbarın kimliği (IHB-xxxx).")],
+    ekip_id: Annotated[str | None, Field(description="Belirli bir ekibi atamak için (ör. 'alternatifler' listesinden).")] = None,
+    beklemeye_al: Annotated[bool, Field(description="true: ekip atanmaz, ihbar bekleme listesine alınır.")] = False,
+) -> dict:
+    """Kayıtlı ihbara sınırlı kapasiteli bir ekip (arama_kurtarma, saglik, lojistik) atar.
+
+    ekip_id verilmezse ihbarın ilçesindeki boş ekip atanır ('durum': 'atandi'). İlçedeki
+    ekiplerin hepsi doluysa atama YAPILMAZ: 'durum': 'kapasite_dolu' ile yerel ekiplerin
+    doluluğu ve en yakın boş 'alternatifler' (mesafe_km, tahmini_varis_dk) döner. O zaman
+    ya ekip_id ile başka bölgeden bir ekip atayın ya da beklemeye_al=true ile bekleme
+    listesine alın ('durum': 'beklemede', 'bekleme_sirasi'). Ekip türü ihbarın kuyruğu ve
+    kategorilerinden sunucuda belirlenir.
+    """
+    _hata_simule("ekip_ata")
+    try:
+        return _ekip.ekip_ata(ihbar_id.strip(), ekip_id=(ekip_id or "").strip() or None, beklemeye_al=beklemeye_al)
+    except ValueError as e:
+        raise ToolError(str(e)) from e
+
+
+@mcp.tool
 def kuyruk_ozeti(
     kuyruk: Annotated[KuyrukAdi | None, Field(description="Yalnızca bu kuyruk; boşsa hepsi.")] = None,
     son: Annotated[int, Field(ge=0, le=20, description="Listelenecek son kayıt sayısı.")] = 5,
 ) -> dict:
-    """Triyaj kuyruklarının özetini verir: kuyruk ve aciliyet bazında sayılar ve son kayıtlar."""
+    """Triyaj kuyruklarının özetini verir: kuyruk ve aciliyet bazında sayılar, son kayıtlar ve ekiplerin doluluğu."""
     kayitlar = _kayit.kayitlari_oku()
     sayim: dict[str, int] = {k: 0 for k in _kayit.KUYRUKLAR}
     aciliyet: dict[str, int] = {}
@@ -230,6 +328,7 @@ def kuyruk_ozeti(
         "kuyruklar": sayim,
         "aciliyet_dagilimi": aciliyet,
         "kuyruk_aciklamalari": _kayit.KUYRUKLAR,
+        "ekip_durumu": _ekip.ekip_ozeti(),
         "son_kayitlar": [
             {a: k.get(a) for a in ("id", "kuyruk", "aciliyet", "il", "ilce", "mahalle")} | {"ozet": k["metin"][:90]}
             for k in secili[-son:]

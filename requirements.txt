@@ -1,5 +1,5 @@
 # MCP sunucusu ve istemcisi
-fastmcp>=4.2,<5
+fastmcp>=4.2.8,<5
 # Dil modeli: Gemini / Groq / Ollama (OpenAI uyumlu API) ve Claude
 openai>=1.60
 anthropic>=2.20

@@ -85,3 +85,19 @@ def test_dusuk_kotali_model_uyarisi(monkeypatch):
     assert "20 istek/gün" in model_uyarisi(llm) and "LLM_MODEL=gemini-3.5-flash-lite" in model_uyarisi(llm)
     monkeypatch.delenv("LLM_MODEL")
     assert model_uyarisi(OpenAIUyumluLLM("gemini")) is None
+
+
+def test_ekip_sonucu_ve_beklentisi():
+    from agent.durum import AdimKaydi
+
+    adimlar = [{"arac": "ekip_ata", "basarili": True, "sonuc": {"atandi": False, "durum": "kapasite_dolu"}},
+               {"arac": "ekip_ata", "basarili": True, "sonuc": {"atandi": True, "bolge_disi_destek": True}}]
+    assert C.ekip_sonucu(adimlar) == "atandi_alternatif"
+    assert C.ekip_sonucu(adimlar[:1]) == "kapasite_dolu"
+    assert C.ekip_sonucu([]) is None
+
+    d = GorevDurumu(istek="x", bitis_nedeni="tamamlandi")
+    for a in adimlar[:1]:
+        d.adim_ekle(AdimKaydi(**{f: None for f in AdimKaydi.__dataclass_fields__} | {"arac": a["arac"], "basarili": True, "sonuc": a["sonuc"]}))
+    basarili, notlar = C.degerlendir(_senaryo(11, ekip="atandi_alternatif"), d)
+    assert not basarili and notlar == ["ekip kapasite_dolu (beklenen atandi_alternatif)"]

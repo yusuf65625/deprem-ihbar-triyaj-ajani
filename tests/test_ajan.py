@@ -18,7 +18,7 @@ async def _calistir(llm, istek="test"):
     async with MCPIstemci() as mcp:
         ajan = TriyajAjani(llm, mcp)
         adlar = await ajan.hazirla()
-        assert len(adlar) == 6  # araç keşfi MCP üzerinden
+        assert len(adlar) == 8  # araç keşfi MCP üzerinden
         return await ajan.calistir(istek)
 
 
@@ -121,3 +121,84 @@ async def test_bilinmeyen_arac_ve_ardisik_hata_notu():
 async def test_azami_tur_siniri():
     d = await _calistir(SahteLLM(lambda m, n: yanit(arac("kuyruk_ozeti", {"son": 0}))))
     assert d.bitis_nedeni == "azami_tur" and d.tur_sayisi == AZAMI_TUR
+
+
+# ---- Yeniden planlama: ekip kapasitesi ve kullanıcıya soru ------------------------------
+
+def _ekip_politikasi(aciliyet: str, il: str, ilce: str, kategori: str, kuyruk: str):
+    """Ekip doluysa aciliyete göre karar: KRITIK/YUKSEK -> en yakın alternatif, değilse beklemeye al."""
+    def politika(mesajlar, n):
+        s = son_sonuclar(mesajlar)
+        if n == 1:
+            return yanit(arac("ihbar_kaydet", {"metin": "ihbar", "kuyruk": kuyruk, "aciliyet": aciliyet, "gerekce": "-",
+                                               "kategoriler": [kategori], "il": il, "ilce": ilce}))
+        if "ihbar_kaydet" in s:
+            return yanit(arac("ekip_ata", {"ihbar_id": s["ihbar_kaydet"]["veri"]["ihbar_id"]}))
+        if "ekip_ata" in s:
+            v = s["ekip_ata"]["veri"]
+            if v["durum"] == "kapasite_dolu":
+                if aciliyet in ("KRITIK", "YUKSEK"):
+                    return yanit(arac("ekip_ata", {"ihbar_id": v["ihbar"]["ihbar_id"], "ekip_id": v["alternatifler"][0]["ekip_id"]}))
+                return yanit(arac("ekip_ata", {"ihbar_id": v["ihbar"]["ihbar_id"], "beklemeye_al": True}))
+        return yanit(metin("tamam"))
+    return politika
+
+
+async def test_ekip_dolu_kritik_ihbar_baska_ilceden_ekip():
+    d = await _calistir(SahteLLM(_ekip_politikasi("KRITIK", "Kahramanmaraş", "Onikişubat", "Enkaz Kaldirma", "ACIL_MUDAHALE")))
+    assert d.cagrilan_araclar == ["ihbar_kaydet", "ekip_ata", "ekip_ata"]
+    assert d.adimlar[1].sonuc["durum"] == "kapasite_dolu"  # ara sonuç
+    son = d.adimlar[2].sonuc
+    assert son["atandi"] and son["bolge_disi_destek"] and son["ekip"]["ekip_id"] == "AK-TRK-1"
+
+
+async def test_ekip_dolu_kritik_olmayan_ihtiyac_beklemeye_alinir():
+    d = await _calistir(SahteLLM(_ekip_politikasi("ORTA", "Hatay", "Kırıkhan", "Giysi", "IHTIYAC")))
+    assert d.cagrilan_araclar == ["ihbar_kaydet", "ekip_ata", "ekip_ata"]
+    assert d.adimlar[2].sonuc["durum"] == "beklemede"
+
+
+def _soru_politikasi(mesajlar, n):
+    """Adres yoksa kullanıcıya sor; yanıt gelirse o adresle kaydet, gelmezse DOGRULANAMADI."""
+    s = son_sonuclar(mesajlar)
+    if n == 1:
+        return yanit(arac("adres_cikar", {"metin": "Çınar apartmanının yanında enkaz var, ses geliyor"}))
+    if "adres_cikar" in s:
+        return yanit(arac("adres_netlestir", {"metin": "Çınar apartmanının yanında enkaz var", "eksik_alanlar": ["il", "ilce"]}))
+    if "adres_netlestir" in s:
+        v = s["adres_netlestir"]["veri"]
+        if v["durum"] == "tamamlandi":
+            a = v["adres"]
+            return yanit(arac("ihbar_kaydet", {"metin": "enkaz", "kuyruk": "ACIL_MUDAHALE", "aciliyet": "KRITIK",
+                                               "kategoriler": ["Enkaz Kaldirma"], "gerekce": "adres kullanıcıdan",
+                                               "il": a["il"], "ilce": a["ilce"], "mahalle": a["mahalle"]}))
+        return yanit(arac("ihbar_kaydet", {"metin": "enkaz", "kuyruk": "DOGRULANAMADI", "aciliyet": "KRITIK", "gerekce": "adres yok"}))
+    return yanit(metin("bitti"))
+
+
+async def _soru_ile_calistir(yanit_sozlugu):
+    sorular = []
+
+    async def yanitla(mesaj, sema):
+        sorular.append(mesaj)
+        return yanit_sozlugu
+
+    async with MCPIstemci(soru_yanitlayici=yanitla) as mcp:
+        ajan = TriyajAjani(SahteLLM(_soru_politikasi), mcp)
+        await ajan.hazirla()
+        return await ajan.calistir("Triyaj et"), sorular
+
+
+async def test_adres_cozulemezse_kullaniciya_sorar_ve_yanitla_devam_eder():
+    d, sorular = await _soru_ile_calistir({"il": "Hatay", "ilce": "Defne", "mahalle": "Harbiye"})
+    assert len(sorular) == 1 and "adresi çözülemedi" in sorular[0]
+    assert d.cagrilan_araclar == ["adres_cikar", "adres_netlestir", "ihbar_kaydet"]
+    assert d.bulgular["ihbar_kaydet"]["kuyruk"] == "ACIL_MUDAHALE"
+    assert d.bulgular["ihbar_kaydet"]["adres"]["ilce"] == "Defne"
+
+
+async def test_kullanici_yanit_vermezse_dogrulanamadi():
+    d, sorular = await _soru_ile_calistir(None)
+    assert len(sorular) == 1
+    assert d.bulgular["adres_netlestir"]["durum"] == "yanit_yok"
+    assert d.bulgular["ihbar_kaydet"]["kuyruk"] == "DOGRULANAMADI"

@@ -18,11 +18,32 @@ def _mesafe_km(a: tuple[float, float], b: tuple[float, float]) -> float:
     return 2 * r * math.asin(math.sqrt(h))
 
 
+KARAR_NOTU = {
+    "tutarsiz": "Öneriler yalnızca teyit içindir: ihbar metnindeki bilgiyle çeliştikleri için birini adres olarak "
+                "kendiniz seçmeyin. Yanlış adrese ekip göndermek pahalıdır; adresi kullanıcıya teyit ettirin "
+                "ya da ihbarı DOGRULANAMADI kuyruğuna kaydedin.",
+    "belirsiz": "Adaylardan birini kendiniz seçmeyin; metinde ayırt edici bilgi yoksa adresi kullanıcıya "
+                "teyit ettirin ya da ihbarı DOGRULANAMADI kuyruğuna kaydedin.",
+}
+
+
 def koordinat_dogrula(
     il: str | None = None,
     ilce: str | None = None,
     mahalle: str | None = None,
     koordinat: list[float] | None = None,
+) -> dict:
+    sonuc = _koordinat_dogrula(il, ilce, mahalle, koordinat)
+    if sonuc.get("durum") in KARAR_NOTU:
+        sonuc["karar_notu"] = KARAR_NOTU[sonuc["durum"]]
+    return sonuc
+
+
+def _koordinat_dogrula(
+    il: str | None,
+    ilce: str | None,
+    mahalle: str | None,
+    koordinat: list[float] | None,
 ) -> dict:
     if not any([il, ilce, mahalle, koordinat]):
         raise ValueError("Doğrulama için en az il, ilçe, mahalle veya koordinat verilmelidir.")

@@ -32,9 +32,16 @@ def _depo_yolu() -> Path:
     return Path(os.environ.get("TRIYAJ_DEPO", Path(VERI_DIZINI) / "kayitlar.json"))
 
 
+def _ekip_yolu() -> Path:
+    """Ekip durumu, ihbar deposunun yanında tutulur (kayitlar.json -> kayitlar_ekipler.json)."""
+    depo = _depo_yolu()
+    return depo.with_name(f"{depo.stem}_ekipler.json")
+
+
 def depo_sifirla() -> None:
-    hedef = _depo_yolu()
-    shutil.copyfile(Path(VERI_DIZINI) / "onceki_ihbarlar.json", hedef)
+    """İhbar deposunu ve ekip durumunu örnek başlangıç verilerine döndürür."""
+    shutil.copyfile(Path(VERI_DIZINI) / "onceki_ihbarlar.json", _depo_yolu())
+    shutil.copyfile(Path(VERI_DIZINI) / "ekipler.json", _ekip_yolu())
 
 
 def kayitlari_oku() -> list[dict]:
@@ -44,12 +51,29 @@ def kayitlari_oku() -> list[dict]:
     return json.loads(yol.read_text(encoding="utf-8"))
 
 
-def _yaz(kayitlar: list[dict]) -> None:
-    yol = _depo_yolu()
+def _yaz(kayitlar, yol: Path | None = None) -> None:
+    yol = yol or _depo_yolu()
     fd, gecici = tempfile.mkstemp(dir=yol.parent, suffix=".tmp")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(kayitlar, f, ensure_ascii=False, indent=1)
     os.replace(gecici, yol)
+
+
+def ekip_durumu_oku() -> dict:
+    """{"ekipler": [...], "bekleme": [...]} — yoksa data/ekipler.json'dan başlatılır."""
+    yol = _ekip_yolu()
+    if not yol.exists():
+        shutil.copyfile(Path(VERI_DIZINI) / "ekipler.json", yol)
+    return json.loads(yol.read_text(encoding="utf-8"))
+
+
+def ekip_durumu_guncelle(degistir) -> dict:
+    """Ekip durumunu kilit altında okur, `degistir(durum)` ile değiştirip yazar; dönüş değerini verir."""
+    with _kilit:
+        durum = ekip_durumu_oku()
+        sonuc = degistir(durum)
+        _yaz(durum, _ekip_yolu())
+    return sonuc
 
 
 def kayit_ekle(kayit: dict) -> dict:
