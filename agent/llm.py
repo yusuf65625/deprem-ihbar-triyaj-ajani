@@ -66,11 +66,11 @@ class ClaudeLLM:
             else:
                 r = await self.istemci.messages.create(**ortak, **kw, output_config=cikti_ayari)
         except a.AuthenticationError as e:
-            raise LLMHatasi("Kimlik doğrulama başarısız: `ant auth login` çalıştırın veya ANTHROPIC_API_KEY ayarlayın.") from e
+            raise LLMHatasi("Kimlik doğrulama başarısız: `ant auth login` çalıştırın veya ANTHROPIC_API_KEY ayarlayın.", 401) from e
         except a.RateLimitError as e:
-            raise LLMHatasi("API hız sınırı aşıldı; biraz bekleyip tekrar deneyin.") from e
+            raise LLMHatasi(f"API hız sınırı aşıldı; biraz bekleyip tekrar deneyin. Sunucunun yanıtı: {e.message}", 429) from e
         except a.APIStatusError as e:
-            raise LLMHatasi(f"API hatası ({e.status_code}): {e.message}") from e
+            raise LLMHatasi(f"API hatası ({e.status_code}): {e.message}", e.status_code) from e
         except a.APIConnectionError as e:
             raise LLMHatasi("API'ye bağlanılamadı (ağ bağlantısını kontrol edin).") from e
         self.toplam_girdi += r.usage.input_tokens
@@ -317,6 +317,29 @@ class OpenAIUyumluLLM:
 # =============================================================================
 # Fabrika
 # =============================================================================
+
+# Ücretsiz katmanda çok kısıtlı olan modeller (Kasım 2026): seçilirse kullanıcı uyarılır.
+DUSUK_KOTALI_MODELLER = {
+    "gemini-3.8-flash": "ücretsiz katmanda 5 istek/dk, 20 istek/gün",
+    "gemini-3.6-flash": "ücretsiz katmanda 5 istek/dk, 20 istek/gün",
+}
+
+
+def model_bilgisi(llm: Any) -> str:
+    """'gemini / gemini-3.5-flash-lite (varsayılan)' gibi: modelin nereden seçildiğini de söyler."""
+    kaynak = ".env içindeki LLM_MODEL satırı" if os.environ.get("LLM_MODEL") else "varsayılan"
+    return f"{llm.saglayici} / {llm.model} ({kaynak})"
+
+
+def model_uyarisi(llm: Any) -> str | None:
+    """Seçili model ücretsiz katmanda çok kısıtlıysa ne yapılacağını söyleyen uyarı."""
+    sinir = DUSUK_KOTALI_MODELLER.get(llm.model)
+    if not sinir:
+        return None
+    varsayilan = SAGLAYICILAR.get(llm.saglayici, {}).get("model")
+    return (f"{llm.model} {sinir}; birkaç senaryoda kota biter. .env dosyasındaki LLM_MODEL satırını silin "
+            f"ya da LLM_MODEL={varsayilan} yapın.")
+
 
 def llm_olustur() -> Any:
     """LLM_SAGLAYICI'ya göre istemci oluşturur. Tanımlı değilse bulunan anahtara göre seçer."""

@@ -27,6 +27,7 @@ class GorevDurumu:
     kontrol_yapildi: bool = False
     nihai_yanit: str = ""
     bitis_nedeni: str = ""  # tamamlandi | azami_tur | llm_hatasi
+    llm_hata_kodu: int | None = None  # llm_hatasi ise HTTP kodu (429 kota, 401 anahtar...)
     # Her aracın son başarılı sonucu: ajanın "şu an ne biliyorum" özeti
     bulgular: dict[str, Any] = field(default_factory=dict)
 
@@ -63,6 +64,7 @@ class GorevDurumu:
             "hata_sayisi": self.hata_sayisi,
             "kayitlar": self.kayit_kimlikleri(),
             "bitis_nedeni": self.bitis_nedeni,
+            "llm_hata_kodu": self.llm_hata_kodu,
             "adimlar": [asdict(a) for a in self.adimlar],
             "nihai_yanit": self.nihai_yanit,
         }

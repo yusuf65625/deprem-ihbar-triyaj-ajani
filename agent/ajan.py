@@ -206,6 +206,7 @@ class TriyajAjani:
                 )
         except LLMHatasi as e:
             durum.bitis_nedeni = "llm_hatasi"
+            durum.llm_hata_kodu = e.kod
             durum.nihai_yanit = f"Dil modeline ulaşılamadı: {e}"
         self.bildir("bitti", {"durum": durum})
         return durum

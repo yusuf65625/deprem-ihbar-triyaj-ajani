@@ -105,14 +105,16 @@ def bildir(tur: str, veri: dict) -> None:
 
 
 def _llm():
-    from agent.llm import LLMHatasi, llm_olustur
+    from agent.llm import LLMHatasi, llm_olustur, model_bilgisi, model_uyarisi
 
     try:
         llm = llm_olustur()
     except LLMHatasi as e:
         konsol.print(f"[red]{e}[/]")
         sys.exit(1)
-    konsol.print(f"[dim]LLM: {llm.saglayici} / {llm.model}[/]")
+    konsol.print(f"[dim]LLM: {model_bilgisi(llm)}[/]")
+    if uyari := model_uyarisi(llm):
+        konsol.print(f"[yellow]⚠ {uyari}[/]")
     return llm
 
 
