@@ -202,3 +202,27 @@ async def test_kullanici_yanit_vermezse_dogrulanamadi():
     assert len(sorular) == 1
     assert d.bulgular["adres_netlestir"]["durum"] == "yanit_yok"
     assert d.bulgular["ihbar_kaydet"]["kuyruk"] == "DOGRULANAMADI"
+
+
+# ---- Geçersiz kullanıcı isteği ------------------------------------------------------------
+
+async def test_bos_ihbar_hatasi_modele_doner_ve_kayit_yapilmaz():
+    """'Şu ihbarı triyaj et:' (metin yok): sunucunun 'Boş metin' hatası is_error ile modele ulaşır,
+    ajan kayıt açmadan kullanıcıdan metni ister ve görevi düzgün bitirir."""
+    gorulen = {}
+
+    def politika(mesajlar, n):
+        s = son_sonuclar(mesajlar)
+        if n == 1:
+            return yanit(arac("adres_cikar", {"metin": "   "}))
+        if "adres_cikar" in s:
+            gorulen.update(s["adres_cikar"])
+            return yanit(metin("İhbar metni boş geldi. Lütfen triyaj edilecek ihbarın metnini yazın."))
+        # Döngü metin yanıtından sonra durmazsa buraya düşer; kayıt açılır ve aşağıdaki assert yakalar.
+        return yanit(arac("ihbar_kaydet", {"metin": "-", "kuyruk": "DOGRULANAMADI", "aciliyet": "DUSUK", "gerekce": "-"}))
+
+    d = await _calistir(SahteLLM(politika), istek="Şu ihbarı triyaj et:")
+    assert gorulen["hata"] and "Boş metin" in gorulen["veri"]  # hata modele is_error ile ulaştı
+    assert d.cagrilan_araclar == ["adres_cikar"] and d.hata_sayisi == 1
+    assert "ihbar_kaydet" not in d.bulgular and d.kayit_kimlikleri() == []
+    assert d.bitis_nedeni == "tamamlandi" and "metnini yazın" in d.nihai_yanit

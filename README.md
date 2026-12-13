@@ -116,7 +116,7 @@ cp .env.example .env        # Windows: copy .env.example .env
 **5. Kurulumu doğrulayın**
 
 ```bash
-pytest                      # 64 test; API anahtarı gerekmez
+pytest                      # 65 test; API anahtarı gerekmez
 python main.py --senaryo 3  # gerçek modelle bir senaryo
 ```
 
@@ -205,7 +205,7 @@ bilerek başarısız yapar).
 ## Testler
 
 ```bash
-pytest                            # 64 test, API anahtarı gerektirmez
+pytest                            # 65 test, API anahtarı gerektirmez
 python -m eval.calistir           # 13 senaryo, gerçek LLM ile → eval/sonuclar.md tablosu
 python -m eval.calistir 4 7 9     # yalnızca seçili senaryolar (tabloya eklenir)
 python -m eval.calistir --yeni    # önceki sonuçları silip baştan başla
@@ -216,7 +216,7 @@ python scripts/arac_degerlendir.py   # araçların NLP başarımı (LLM'siz)
 * `tests/test_mcp.py`: MCP protokolü üzerinden keşif, çağrı, hata ve iş kuralı testleri; ekip atama
   (yerel, kapasite dolu, bekleme) ve kullanıcıya soru (elicitation: yanıt, yeniden sorma, ret)
 * `tests/test_ajan.py`: gerçek MCP sunucusu + sahte LLM ile ajan döngüsü: dinamik karar, yeniden deneme,
-  alternatif yol, ekip dolunca yeniden planlama, kullanıcıya soru, tamamlanma kontrolü, bilinmeyen araç, azami tur sınırı
+  alternatif yol, ekip dolunca yeniden planlama, kullanıcıya soru, tamamlanma kontrolü, bilinmeyen araç, boş ihbar (geçersiz istek), azami tur sınırı
 * `tests/test_llm_openai.py`: Gemini/Groq/Ollama katmanı: şema dönüşümü, sağlayıcı seçimi, mesaj biçimi
   (Gemini düşünce imzalarının korunması), JSON şeması desteklenmezse yedek plan yolu, 429 kota yönetimi
 * `tests/test_eval.py`: değerlendirme betiği: LLM hata mesajının tabloya yazılması, kota hatasında durma,
